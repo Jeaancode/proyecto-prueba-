@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encuentro de Egresados USB 2026 | Miami, USA</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- AOS Library CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        usb: {
+                            navy: '#031248',
+                            blue: '#1B5BA7',
+                            light: '#4A81D4',
+                            gold: '#F3B814',
+                            goldLight: '#FEF0C7',
+                            orange: '#F26522',
+                            darkBg: '#050B14'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ESTILO GLASSMORPHISM BASE */
+        .glass-panel {
+            background: rgba(10, 18, 38, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 28px;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2),
+                inset 0 -1px 1px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            will-change: transform, box-shadow;
+            touch-action: manipulation;
+        }
+
+        .glass-inset {
+            background: rgba(5, 10, 22, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, box-shadow;
+            touch-action: manipulation;
+        }
+
+        /* EFECTOS DINÁMICOS E INTERACTIVOS (HOVER & TOUCH) */
+        .glass-panel:hover, .glass-panel:active {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(243, 184, 20, 0.45);
+            border-top-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 
+                0 30px 60px -15px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(243, 184, 20, 0.25),
+                inset 0 1px 2px rgba(255, 255, 255, 0.4);
+        }
+
+        .glass-inset:hover, .glass-inset:active {
+            transform: translateY(-4px) scale(1.02);
+            background: rgba(12, 24, 50, 0.75);
+            border-color: rgba(243, 184, 20, 0.4);
+            box-shadow: 
+                0 12px 25px rgba(0, 0, 0, 0.5),
+                0 0 15px rgba(243, 184, 20, 0.15),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .glass-panel:hover .glass-circle-btn,
+        .glass-inset:hover .glass-circle-btn {
+            transform: scale(1.15) rotate(8deg);
+            background: rgba(243, 184, 20, 0.25);
+            border-color: #F3B814;
+            color: #F3B814;
+            box-shadow: 0 0 12px rgba(243, 184, 20, 0.4);
+        }
+
+        .glass-inset:hover h4, 
+        .glass-inset:hover p strong {
+            color: #F3B814;
+            transition: color 0.3s ease;
+        }
+
+        /* BOTONES PÍLDORA TRASLÚCIDOS */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 9999px;
+            color: #ffffff;
+            font-weight: 700;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 
+                0 4px 12px rgba(0, 0, 0, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glass-btn:hover, .glass-btn:active {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: rgba(243, 184, 20, 0.7);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.4),
+                0 0 15px rgba(243, 184, 20, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .glass-btn-accent {
+            background: linear-gradient(135deg, rgba(243, 184, 20, 0.4), rgba(242, 101, 34, 0.35));
+            border: 1px solid rgba(243, 184, 20, 0.6);
+            border-top: 1px solid rgba(254, 240, 199, 0.8);
+            color: #F3B814;
+        }
+
+        .glass-btn-accent:hover, .glass-btn-accent:active {
+            background: linear-gradient(135deg, rgba(243, 184, 20, 0.55), rgba(242, 101, 34, 0.5));
+            color: #ffffff;
+            border-color: rgba(243, 184, 20, 0.95);
+            box-shadow: 
+                0 8px 25px rgba(243, 184, 20, 0.45),
+                inset 0 1px 2px rgba(255, 255, 255, 0.7);
+        }
+
+        .glass-badge {
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 9999px;
+            padding: 3px 10px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(8px);
+            transition: border-color 0.3s ease;
+        }
+
+        .glass-panel:hover .glass-badge {
+            border-color: rgba(243, 184, 20, 0.4);
+        }
+
+        .glass-circle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Campos de Entrada */
+        .glass-input {
+            background: rgba(5, 10, 22, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            color: #ffffff;
+            font-size: 12px;
+            padding: 12px 18px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+        }
+
+        .glass-input:focus {
+            outline: none;
+            border-color: rgba(243, 184, 20, 0.8);
+            box-shadow: 
+                inset 0 2px 5px rgba(0, 0, 0, 0.4),
+                0 0 12px rgba(243, 184, 20, 0.4);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 50%, #FFFFFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #050B14; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #F3B814; }
+    </style>
+</head>
+<body class="text-slate-100 font-sans antialiased selection:bg-usb-gold selection:text-usb-navy overflow-x-hidden relative bg-usb-darkBg"
+      x-data="{ 
+          mobileMenu: false, 
+          activeBgIndex: 0,
+          bgImages: [
+              { url: '10.jpg', title: 'Asamblea y Comunidad Global AEUSB' },
+              { url: '6.jpg', title: 'Juramentación Capítulo América del Norte' },
+              { url: '1.jpg', title: 'Red Global NEXOUSB y USB MUNDO' },
+              { url: '3.jpg', title: 'Invitados y Representantes Institucionales' },
+              { url: '7.jpg', title: 'Panel de Egresados Destacados' },
+              { url: '8.jpg', title: 'Entrega de Botones de Quinquenios' },
+              { url: '4.jpg', title: 'Reconocimientos a Docentes y Homenajeados' },
+              { url: '2.jpg', title: 'Proyectos de Transformación USB' },
+              { url: '9.jpg', title: 'Conexión Virtual Internacional Zoom' },
+              { url: '5.jpg', title: 'Brindis y Networking en Expo Center' }
+          ]
+      }"
+      @change-bg-index.window="activeBgIndex = $event.detail">
+
+    <!-- CONTENEDOR DE FONDOS CON OPACIDAD EQUILIBRADA -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <template x-for="(img, index) in bgImages" :key="index">
+            <div class="absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out transform scale-100"
+                 :style="`background-image: url('${img.url}');`"
+                 :class="activeBgIndex === index ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'">
+            </div>
+        </template>
+        <div class="absolute inset-0 bg-gradient-to-b from-[#050B14]/65 via-[#0A1226]/55 to-[#050B14]/70"></div>
+    </div>
+
+    <!-- NAVEGACIÓN FLOTANTE -->
+    <header class="fixed top-0 w-full z-50 py-4 px-4 sm:px-8">
+        <nav class="max-w-6xl mx-auto glass-panel rounded-full px-6 py-2.5 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center space-x-3 group">
+                <img src="LOGO.png" alt="Logo Capítulo América del Norte AEUSB" class="h-8 w-auto object-contain filter drop-shadow transition-transform group-hover:scale-110">
+                <div>
+                    <span class="text-white font-black tracking-tight text-xs block leading-none">AEUSB</span>
+                    <span class="text-usb-gold text-[9px] font-extrabold tracking-widest uppercase">América del Norte</span>
+                </div>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-6 text-[11px] font-bold uppercase tracking-wider text-slate-200">
+                <a href="#inicio" class="hover:text-usb-gold transition-colors">Inicio</a>
+                <a href="#objetivos" class="hover:text-usb-gold transition-colors">Objetivos</a>
+                <a href="#invitados" class="hover:text-usb-gold transition-colors">Invitados</a>
+                <a href="#esquema" class="hover:text-usb-gold transition-colors">Esquema</a>
+                <a href="#programa" class="hover:text-usb-gold transition-colors">Programa</a>
+                <a href="#homenajes" class="hover:text-usb-gold transition-colors">Homenajes</a>
+            </div>
+
+            <div class="hidden sm:flex items-center">
+                <a href="#registro" class="glass-btn glass-btn-accent px-5 py-2 text-[11px] uppercase tracking-wider">
+                    <i class="fa-solid fa-ticket mr-2 text-xs"></i> Registro / Aporte
+                </a>
+            </div>
+
+            <button @click="mobileMenu = !mobileMenu" class="lg:hidden glass-circle-btn text-white focus:outline-none">
+                <i class="fa-solid" :class="mobileMenu ? 'fa-xmark' : 'fa-bars-staggered'"></i>
+            </button>
+        </nav>
+
+        <!-- Menú Móvil -->
+        <div x-show="mobileMenu" x-transition class="lg:hidden mt-3 max-w-6xl mx-auto glass-panel p-6 text-white space-y-3">
+            <a href="#inicio" @click="mobileMenu = false" class="block font-bold text-xs hover:text-usb-gold">Inicio</a>
+            <a href="#objetivos" @click="mobileMenu = false" class="block font-bold text-xs hover:text-usb-gold">Objetivos</a>
+            <a href="#invitados" @click="mobileMenu = false" class="block font-bold text-xs hover:text-usb-gold">Invitados</a>
+            <a href="#esquema" @click="mobileMenu = false" class="block font-bold text-xs hover:text-usb-gold">Esquema</a>
+            <a href="#programa" @click="mobileMenu = false" class="block font-bold text-xs hover:text-usb-gold">Programa</a>
+            <a href="#homenajes" @click="mobileMenu = false" class="block font-bold text-xs hover:text-usb-gold">Homenajes</a>
+            <a href="#registro" @click="mobileMenu = false" class="block glass-btn glass-btn-accent w-full text-center py-2.5 text-xs uppercase tracking-wider mt-2">Registro / Aporte</a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 1: HERO -->
+    <section id="inicio" data-bg-index="0" class="scroll-section min-h-screen flex items-center justify-center pt-28 pb-16 px-4 sm:px-6 relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div data-aos="fade-down" class="flex justify-center mb-6">
+                <img src="LOGO.png" alt="Capítulo América del Norte AEUSB" class="h-28 sm:h-36 w-auto object-contain filter drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)] hover:scale-105 transition-transform duration-300">
+            </div>
+
+            <div data-aos="fade-down" data-aos-delay="100" class="inline-flex items-center space-x-2 px-4 py-1.5 glass-badge text-usb-gold text-[10px] uppercase tracking-widest mb-6 cursor-pointer">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Encuentro Internacional de Egresados USB 2026 | Miami, USA</span>
+            </div>
+            
+            <h1 data-aos="fade-up" data-aos-delay="200" class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-6 leading-tight drop-shadow-lg">
+                VENEZUELA 2026:<br>
+                <span class="gradient-text">TEJIENDO REDES Y CONSTRUYENDO FUTURO</span>
+            </h1>
+
+            <div data-aos="fade-up" data-aos-delay="300" class="glass-panel p-6 sm:p-8 text-left mb-8 relative overflow-hidden cursor-pointer">
+                <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-usb-gold">CÁTEDRA & CONVOCATORIA</span>
+                    <span class="glass-badge text-slate-200">Oficial</span>
+                </div>
+                <p class="text-slate-100 text-xs sm:text-sm leading-relaxed font-normal drop-shadow-sm">
+                    Con el objetivo de anunciar la conformación y hacer la juramentación del <strong>Capítulo América del Norte de la Asociación de Egresados USB (AEUSB)</strong> en el marco de nuestro Encuentro Internacional de Egresados 2026, se ha organizado el Evento <strong>“VENEZUELA 2026: TEJIENDO REDES Y FUTURO”</strong>, que busca propiciar el encuentro y compromiso de los egresados en el exterior.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
+                <div data-aos="fade-up" data-aos-delay="400" class="glass-inset p-5 flex items-center space-x-4 cursor-pointer">
+                    <div class="glass-circle-btn text-usb-gold flex-shrink-0">
+                        <i class="fa-regular fa-calendar-check text-base"></i>
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-slate-300 font-extrabold uppercase tracking-widest block">Fecha</span>
+                        <p class="text-xs font-black text-white leading-tight">Sábado 07 Nov 2026</p>
+                        <span class="text-[10px] text-usb-gold font-bold">Miami, USA</span>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="500" class="glass-inset p-5 flex items-center space-x-4 cursor-pointer">
+                    <div class="glass-circle-btn text-usb-gold flex-shrink-0">
+                        <i class="fa-regular fa-clock text-base"></i>
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-slate-300 font-extrabold uppercase tracking-widest block">Horario Miami</span>
+                        <p class="text-xs font-black text-white leading-tight">3:00 pm - 7:00 pm</p>
+                        <span class="text-[10px] text-amber-300 font-bold">Registro: 2:00 pm</span>
+                    </div>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="600" class="glass-inset p-5 flex items-center space-x-4 cursor-pointer">
+                    <div class="glass-circle-btn text-usb-gold flex-shrink-0">
+                        <i class="fa-solid fa-laptop-house text-base"></i>
+                    </div>
+                    <div>
+                        <span class="text-[9px] text-slate-300 font-extrabold uppercase tracking-widest block">Modalidad</span>
+                        <p class="text-xs font-black text-white leading-tight">Presencial & Virtual</p>
+                        <span class="text-[10px] text-sky-300 font-bold">Zoom & YouTube Live</span>
+                    </div>
+                </div>
+            </div>
+
+            <div data-aos="fade-up" class="mb-8 p-3.5 glass-inset text-[11px] text-slate-200 flex items-center justify-center space-x-2 cursor-pointer">
+                <i class="fa-solid fa-circle-info text-usb-gold text-sm"></i>
+                <span><strong>Nota Importante:</strong> Se debe tener presente la diferencia horaria para la conexión vía Zoom con otros países.</span>
+            </div>
+
+            <div data-aos="fade-up" class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#registro" class="glass-btn glass-btn-accent w-full sm:w-auto px-8 py-3.5 text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-ticket mr-2 text-sm"></i> Asistir Presencial (Miami)
+                </a>
+                <a href="#registro" class="glass-btn w-full sm:w-auto px-8 py-3.5 text-xs uppercase tracking-wider">
+                    <i class="fa-solid fa-video mr-2 text-sm text-sky-400"></i> Conectar vía Zoom
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: OBJETIVOS -->
+    <section id="objetivos" data-bg-index="1" class="scroll-section py-24 px-4 sm:px-6 min-h-screen flex items-center">
+        <div class="max-w-5xl mx-auto w-full space-y-8">
+            <div data-aos="fade-up" class="glass-panel p-8 sm:p-10 cursor-pointer">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-[10px] font-black uppercase tracking-widest text-usb-gold">OBJETIVO GENERAL</span>
+                    <span class="glass-badge text-usb-gold"><i class="fa-solid fa-bullseye mr-1"></i> Misión</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Misión e Impacto Institucional</h2>
+                <p class="text-slate-100 text-xs sm:text-sm leading-relaxed font-normal">
+                    Convocar, reunir e incorporar a nuestros egresados en la diáspora, resaltar el impacto y la trayectoria de nuestra comunidad en la sociedad, fortalecer los lazos entre la universidad y sus egresados y de la AEUSB con los egresados, fomentando el sentido de compromiso, pertenencia y orgullo por la institución, participando en su transformación y consolidando la <strong>Red de Talentos USB: NEXOUSB.ORG</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div data-aos="fade-up" class="glass-panel p-6 flex flex-col justify-center items-center text-center cursor-pointer">
+                    <span class="text-5xl font-black text-usb-gold mb-1 tracking-tight drop-shadow transition-transform duration-300 group-hover:scale-110">65%</span>
+                    <span class="glass-badge text-slate-200 mb-3">Egresados en la Diáspora</span>
+                    <p class="text-[11px] text-slate-200 leading-relaxed">
+                        Estimado sobre un total de 47.000 egresados. Buscamos mantener vinculados a más de <strong>30.000 egresados</strong> con la AEUSB, la USB y el país.
+                    </p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="100" class="glass-panel p-6 md:col-span-2 space-y-4">
+                    <div class="flex justify-between items-center border-b border-white/15 pb-3">
+                        <h3 class="text-sm font-black text-white uppercase tracking-wider flex items-center space-x-2">
+                            <i class="fa-solid fa-list-check text-usb-gold"></i>
+                            <span>Objetivos Específicos Estratégicos</span>
+                        </h3>
+                        <span class="glass-badge text-slate-300">4 Pilares</span>
+                    </div>
+                    
+                    <div class="space-y-3 text-xs text-slate-100">
+                        <div class="glass-inset p-3 flex items-start space-x-3 cursor-pointer">
+                            <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-7 h-7 text-xs mt-0.5">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <p><strong>Red Global NEXOUSB:</strong> Lanzamiento y promoción de la plataforma digital como la Asociación de Egresados Digital conectada, activa y colaborativa.</p>
+                        </div>
+                        <div class="glass-inset p-3 flex items-start space-x-3 cursor-pointer">
+                            <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-7 h-7 text-xs mt-0.5">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <p><strong>Alianza USB MUNDO:</strong> Articulación de la AEUSB con las Fundaciones de la USB (FUNINDES, ARTEVISION, PTS) para generar productos y proyectos de sostenibilidad.</p>
+                        </div>
+                        <div class="glass-inset p-3 flex items-start space-x-3 cursor-pointer">
+                            <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-7 h-7 text-xs mt-0.5">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <p><strong>Reconocimiento del Talento:</strong> Fortalecer la conexión a través del reconocimiento de las altas competencias de nuestra comunidad en el exterior.</p>
+                        </div>
+                        <div class="glass-inset p-3 flex items-start space-x-3 cursor-pointer">
+                            <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-7 h-7 text-xs mt-0.5">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <p><strong>Transformación Universitaria:</strong> Invitar a los egresados a contribuir en proyectos estratégicos para que la USB sea nuevamente la Universidad del Futuro.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: INVITADOS -->
+    <section id="invitados" data-bg-index="3" class="scroll-section py-24 px-4 sm:px-6 min-h-screen flex items-center">
+        <div class="max-w-5xl mx-auto w-full">
+            <div class="text-center max-w-xl mx-auto mb-10" data-aos="fade-up">
+                <span class="glass-badge text-usb-gold uppercase mb-2 inline-block">Convocatoria Global</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Invitados y Participantes</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div data-aos="fade-up" class="glass-panel p-6 cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="glass-circle-btn text-usb-gold">
+                            <i class="fa-solid fa-earth-americas"></i>
+                        </div>
+                        <span class="glass-badge text-slate-300">Internacional</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-white mb-1">Egresados en el Exterior</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">Egresados USB residentes en USA, México, Canadá y el exterior en general.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="100" class="glass-panel p-6 cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="glass-circle-btn text-usb-gold">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="glass-badge text-slate-300">Academia</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-white mb-1">Profesores y Ex-Autoridades</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">Docentes y ex autoridades de la USB residentes en el exterior y especialmente en USA.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="200" class="glass-panel p-6 cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="glass-circle-btn text-usb-orange">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="glass-badge text-usb-orange">Honorarios</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-white mb-1">Egresados Destacados</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">Líderes con impacto social, empresarial y Miembros Honorarios de la AEUSB.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="300" class="glass-panel p-6 cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="glass-circle-btn text-sky-400">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <span class="glass-badge text-sky-300">USA</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-white mb-1">American Chamber Florida</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">Representantes de la AmCham Florida y aliados institucionales en USA.</p>
+                </div>
+
+                <div data-aos="fade-up" data-aos-delay="400" class="glass-panel p-6 md:col-span-2 lg:col-span-2 cursor-pointer">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="glass-circle-btn text-usb-gold">
+                            <i class="fa-solid fa-users-rectangle"></i>
+                        </div>
+                        <span class="glass-badge text-usb-gold">Aliados</span>
+                    </div>
+                    <h4 class="text-sm font-bold text-white mb-1">Invitados Especiales</h4>
+                    <p class="text-xs text-slate-200 leading-relaxed">Representantes de la FCEUSB, gremios, líderes académicos y personalidades comprometidas con el rescate educativo y desarrollo de Venezuela.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: ESQUEMA -->
+    <section id="esquema" data-bg-index="4" class="scroll-section py-24 px-4 sm:px-6 min-h-screen flex items-center">
+        <div class="max-w-4xl mx-auto w-full">
+            <div data-aos="fade-up" class="glass-panel p-8 sm:p-10">
+                <div class="flex justify-between items-center mb-6 border-b border-white/15 pb-4">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-usb-gold block mb-0.5">ESTRUCTURA DEL EVENTO</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Esquema Principal</h2>
+                    </div>
+                    <span class="glass-badge text-slate-200">3 Bloques</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="glass-inset p-5 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <span class="glass-badge text-usb-gold mb-3 inline-block">15 MIN</span>
+                            <h4 class="text-xs font-black text-white uppercase tracking-wider mb-2">Proyecto AEUSB</h4>
+                            <p class="text-[11px] text-slate-200 leading-relaxed">Presentación de la Red NEXO USB, internacionalización mediante Capítulos Regionales e impulso a Fundaciones USB Mundo.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-5 flex flex-col justify-between cursor-pointer border-usb-orange/40">
+                        <div>
+                            <span class="glass-badge text-usb-orange mb-3 inline-block">55 MIN</span>
+                            <h4 class="text-xs font-black text-white uppercase tracking-wider mb-2">Panel de Egresados</h4>
+                            <p class="text-[11px] text-slate-200 leading-relaxed">Debate motivacional enfocado en la transformación de la USB, proyectos de impacto social y la recuperación del país.</p>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-5 flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <span class="glass-badge text-usb-gold mb-3 inline-block">30 MIN</span>
+                            <h4 class="text-xs font-black text-white uppercase tracking-wider mb-2">Acto de Homenajes</h4>
+                            <p class="text-[11px] text-slate-200 leading-relaxed">Entrega de Botones Aniversario de Quinquenios (incluyendo 50 Años de la 3era Promoción USB) y reconocimientos docentes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: PROGRAMA -->
+    <section id="programa" data-bg-index="9" class="scroll-section py-24 px-4 sm:px-6 min-h-screen flex items-center">
+        <div class="max-w-4xl mx-auto w-full space-y-8">
+            <div data-aos="fade-up" class="glass-panel p-6 sm:p-10">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-white/15 pb-4 mb-6 gap-2">
+                    <div>
+                        <span class="text-[10px] font-black uppercase tracking-widest text-usb-gold block mb-0.5">CRONOGRAMA DETALLADO</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">Programa del Evento</h2>
+                    </div>
+                    <span class="glass-badge text-slate-200">Moderador: Oscar González</span>
+                </div>
+
+                <div class="space-y-3.5">
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">3:00 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Palabras de Bienvenida Capítulo América del Norte AEUSB</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-regular fa-user mr-1"></i> Alberto Villegas (5 min)</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">3:05 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Himno Nacional de Venezuela e Himno de la USB</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-solid fa-music mr-1"></i> Eleazar Mora - Tenor y Egresado USB (5 min)</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">3:10 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Bienvenida y Juramentación Comité Directivo América del Norte</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-solid fa-users-gear mr-1"></i> Mineau Reyes, Oscar González y Directivos AEUSB</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-hand-fist"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">3:20 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Presentación Plataforma NEXO USB y Proyecto USB MUNDO</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-solid fa-video mr-1"></i> Mineau Reyes - Presidenta AEUSB (Zoom) (15 min)</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-display"></i>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Expositores -->
+                    <div class="glass-panel p-6 sm:p-8 space-y-6 border-2 border-usb-gold/60 shadow-[0_0_30px_rgba(243,184,20,0.2)] relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-48 h-48 bg-usb-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute -bottom-12 -left-12 w-48 h-48 bg-usb-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/20 pb-4 gap-3 relative z-10">
+                            <div class="flex items-center space-x-3">
+                                <span class="glass-badge bg-gradient-to-r from-usb-orange/40 to-usb-gold/40 text-usb-gold border-usb-gold/50 text-xs font-black px-3 py-1 shadow-md">
+                                    <i class="fa-solid fa-star mr-1 text-amber-300 animate-pulse"></i> 3:35 pm (55 min)
+                                </span>
+                                <div>
+                                    <h3 class="text-base sm:text-lg font-black text-white tracking-wide flex items-center gap-2">
+                                        <span class="gradient-text">Panel de Egresados Destacados e Invitados</span>
+                                    </h3>
+                                </div>
+                            </div>
+                            <div class="glass-circle-btn text-usb-gold w-10 h-10 text-sm border-usb-gold/50 shadow-[0_0_15px_rgba(243,184,20,0.3)] self-start sm:self-auto">
+                                <i class="fa-solid fa-users-viewfinder"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 relative z-10">
+                            <div class="glass-inset p-4 rounded-2xl cursor-pointer hover:border-usb-gold/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(243,184,20,0.15)] flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div class="flex items-center space-x-2.5">
+                                            <div class="w-8 h-8 rounded-full bg-usb-gold/20 border border-usb-gold/40 flex items-center justify-center text-usb-gold text-xs font-bold group-hover:scale-110 transition-transform">
+                                                <i class="fa-solid fa-user-graduate"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-black text-usb-gold group-hover:text-amber-300 transition-colors">Bachiller Wilmary Venal</h4>
+                                                <span class="text-[10px] text-slate-300 block leading-none mt-0.5">Presidente FCEUSB, Becaria Programa PAN</span>
+                                            </div>
+                                        </div>
+                                        <span class="glass-badge bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[9px] px-2.5 py-0.5"><i class="fa-solid fa-video text-[8px] mr-1"></i>Zoom</span>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-white/10">
+                                        <p class="text-xs font-extrabold text-white group-hover:text-usb-gold transition-colors">“Mi Universidad y sus Egresados”</p>
+                                        <span class="inline-block mt-1.5 text-[10px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-full"><i class="fa-regular fa-clock mr-1"></i>10 min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-inset p-4 rounded-2xl cursor-pointer hover:border-usb-gold/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(243,184,20,0.15)] flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div class="flex items-center space-x-2.5">
+                                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-xs font-bold group-hover:scale-110 transition-transform">
+                                                <i class="fa-solid fa-user-tie"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-black text-usb-gold group-hover:text-amber-300 transition-colors">Ing. Roberto Patiño</h4>
+                                                <span class="text-[10px] text-slate-300 block leading-none mt-0.5">Líder Social, Fundador @AlimentaLaSolidaridad</span>
+                                            </div>
+                                        </div>
+                                        <span class="glass-badge bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] px-2.5 py-0.5"><i class="fa-solid fa-location-dot text-[8px] mr-1"></i>Presencial</span>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-white/10">
+                                        <p class="text-xs font-extrabold text-white group-hover:text-usb-gold transition-colors">“El Rol de los jóvenes en la Venezuela 2026”</p>
+                                        <span class="inline-block mt-1.5 text-[10px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-full"><i class="fa-regular fa-clock mr-1"></i>10 min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-inset p-4 rounded-2xl cursor-pointer hover:border-usb-gold/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(243,184,20,0.15)] flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div class="flex items-center space-x-2.5">
+                                            <div class="w-8 h-8 rounded-full bg-usb-gold/20 border border-usb-gold/40 flex items-center justify-center text-usb-gold text-xs font-bold group-hover:scale-110 transition-transform">
+                                                <i class="fa-solid fa-briefcase"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-black text-usb-gold group-hover:text-amber-300 transition-colors">Ing. Felipe Capozzolo</h4>
+                                                <span class="text-[10px] text-slate-300 block leading-none mt-0.5">Presidente de Fedecámaras</span>
+                                            </div>
+                                        </div>
+                                        <span class="glass-badge bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[9px] px-2.5 py-0.5"><i class="fa-solid fa-video text-[8px] mr-1"></i>Zoom</span>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-white/10">
+                                        <p class="text-xs font-extrabold text-white group-hover:text-usb-gold transition-colors">“Oportunidades y Desafíos en Venezuela”</p>
+                                        <span class="inline-block mt-1.5 text-[10px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-full"><i class="fa-regular fa-clock mr-1"></i>10 min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-inset p-4 rounded-2xl cursor-pointer hover:border-usb-gold/60 transition-all duration-300 hover:shadow-[0_0_20px_rgba(243,184,20,0.15)] flex flex-col justify-between group">
+                                <div>
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div class="flex items-center space-x-2.5">
+                                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-400 text-xs font-bold group-hover:scale-110 transition-transform">
+                                                <i class="fa-solid fa-rocket"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-xs font-black text-usb-gold group-hover:text-amber-300 transition-colors">Ing. Abel Avellán</h4>
+                                                <span class="text-[10px] text-slate-300 block leading-none mt-0.5">Fundador y Directivo de AST SpaceMobile</span>
+                                            </div>
+                                        </div>
+                                        <span class="glass-badge bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[9px] px-2.5 py-0.5"><i class="fa-solid fa-location-dot text-[8px] mr-1"></i>Presencial</span>
+                                    </div>
+                                    <div class="mt-3 pt-2 border-t border-white/10">
+                                        <p class="text-xs font-extrabold text-white group-hover:text-usb-gold transition-colors">“Liderazgo estratégico e innovación”</p>
+                                        <span class="inline-block mt-1.5 text-[10px] font-bold text-amber-300 bg-amber-400/10 px-2 py-0.5 rounded-full"><i class="fa-regular fa-clock mr-1"></i>10 min</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="glass-inset p-4 rounded-2xl cursor-pointer hover:border-usb-gold/80 transition-all duration-300 hover:shadow-[0_0_25px_rgba(243,184,20,0.25)] md:col-span-2 bg-gradient-to-r from-usb-navy/90 via-slate-900/80 to-amber-950/30 border-amber-500/40 group">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-usb-gold to-usb-orange flex items-center justify-center text-slate-950 text-sm font-black shadow-lg group-hover:scale-110 transition-transform flex-shrink-0">
+                                            <i class="fa-solid fa-award"></i>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center space-x-2">
+                                                <h4 class="text-xs sm:text-sm font-black text-usb-gold group-hover:text-amber-300 transition-colors">Padre Luis Ugalde</h4>
+                                                <span class="glass-badge bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[8px] uppercase tracking-wider">Invitado Magistral</span>
+                                            </div>
+                                            <span class="text-[10px] sm:text-[11px] text-slate-300">Exrector UCAB y Miembro Honorario AEUSB</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end space-x-3 border-t sm:border-t-0 border-white/10 pt-2 sm:pt-0">
+                                        <span class="inline-block text-[10px] font-bold text-amber-300 bg-amber-400/10 px-2.5 py-1 rounded-full"><i class="fa-regular fa-clock mr-1"></i>10 min</span>
+                                        <span class="glass-badge bg-sky-500/20 text-sky-300 border border-sky-400/30 text-[9px] px-2.5 py-0.5"><i class="fa-solid fa-video text-[8px] mr-1"></i>Zoom</span>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-2 border-t border-white/10">
+                                    <p class="text-xs sm:text-sm font-extrabold text-white group-hover:text-usb-gold transition-colors">“Educación, Excelencia e Innovación Social”</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">4:30 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Acto de Entrega de Botones Aniversario a Egresados</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-solid fa-award mr-1"></i> Quinquenios (5 a 50 Años de graduados) (30 min)</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">5:00 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Palabras de Egresados Homenajeados</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-solid fa-comment-dots mr-1"></i> Egresado Senior (50 Años) y Egresado Junior (5/10 Años)</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">5:10 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Entrega de Reconocimientos Especiales</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-solid fa-star mr-1"></i> Colaboradores y Profesor / Ex-Autoridad (>50 Años docencia)</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-4 flex items-center justify-between cursor-pointer">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">5:20 pm</span>
+                            <div>
+                                <p class="text-xs font-bold text-white">Palabras de Agradecimiento y Despedida</p>
+                                <span class="text-[10px] text-slate-300"><i class="fa-solid fa-flag-checkered mr-1"></i> Mineau Reyes (3 min) e invitación al brindis</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold flex-shrink-0 w-8 h-8 text-xs">
+                            <i class="fa-solid fa-hand-wave"></i>
+                        </div>
+                    </div>
+
+                    <div class="glass-inset p-5 flex items-center justify-between cursor-pointer border-usb-gold/50">
+                        <div class="flex items-center space-x-4">
+                            <span class="glass-badge text-usb-gold font-black flex-shrink-0">5:30 pm - 7:00 pm</span>
+                            <div>
+                                <p class="text-sm font-black text-white">Brindis y Networking Presencial</p>
+                                <span class="text-xs text-slate-200"><i class="fa-solid fa-glass-cheers mr-1"></i> Área Social del Expo Center (Miami)</span>
+                            </div>
+                        </div>
+                        <div class="glass-circle-btn text-usb-gold w-10 h-10 text-base flex-shrink-0">
+                            <i class="fa-solid fa-wine-glass"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: HOMENAJES -->
+    <section id="homenajes" data-bg-index="5" class="scroll-section py-24 px-4 sm:px-6 min-h-screen flex items-center">
+        <div class="max-w-4xl mx-auto w-full">
+            <div data-aos="fade-up" class="glass-panel p-8 sm:p-10 relative overflow-hidden cursor-pointer">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="glass-circle-btn text-usb-gold">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+                    <span class="glass-badge text-usb-gold">Reconocimiento</span>
+                </div>
+
+                <span class="text-[10px] font-black uppercase tracking-widest text-usb-gold block mb-1">HONORES Y RECONOCIMIENTOS</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">Botones Aniversario y Distinciones</h2>
+                <p class="text-slate-100 text-xs sm:text-sm leading-relaxed font-normal mb-6">
+                    Acto de Entrega de Botones Aniversario a egresados de la USB en el exterior por la Asociación de Egresados (<strong>5, 10, 15, 20, 25, 30, 35, 40, 45 y 50 Años</strong> de graduados). Entrega especial de Botón de 50 Años a la <strong>3era Promoción USB</strong> y a diversas cohortes.
+                </p>
+
+                <div class="glass-inset p-5 mb-6">
+                    <h4 class="text-xs font-black text-usb-gold uppercase tracking-wider mb-2 border-b border-white/15 pb-2">Premisas de Selección de Representantes:</h4>
+                    <ul class="text-xs text-slate-200 space-y-2">
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-usb-gold text-xs"></i><span>Estudiante más destacado de la Promoción o graduado con honores.</span></li>
+                        <li class="flex items-center space-x-2"><i class="fa-solid fa-check text-usb-gold text-xs"></i><span>Con importante trayectoria de impacto social, emprendimiento o innovación.</span></li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <span class="glass-btn glass-btn-accent px-4 py-2 text-[10px] uppercase">
+                        <i class="fa-solid fa-crown mr-1.5"></i> Botón 50 Años (3ra Promoción)
+                    </span>
+                    <span class="glass-btn px-4 py-2 text-[10px] uppercase">
+                        <i class="fa-solid fa-award mr-1.5 text-usb-gold"></i> Quinquenios 5 a 45 Años
+                    </span>
+                    <span class="glass-btn px-4 py-2 text-[10px] uppercase">
+                        <i class="fa-solid fa-chalkboard-user mr-1.5 text-usb-orange"></i> Docente Homenajeado (>50 Años)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 7: REGISTRO (FORMULARIO ACTUALIZADO - SIN COMPROBANTE DE PAGO) -->
+    <section id="registro" data-bg-index="7" class="scroll-section py-24 px-4 sm:px-6 min-h-screen flex items-center">
+        <div class="max-w-5xl mx-auto w-full">
+            <div data-aos="fade-up" x-data="{ modal: false }" class="glass-panel p-8 sm:p-12 relative">
+                <div class="text-center mb-8">
+                    <span class="glass-badge text-usb-gold uppercase inline-block mb-2">Formulario Oficial</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Registro / Confirmación de Asistencia</h2>
+                    <p class="text-xs text-slate-200 mt-1">Por favor complete todos los datos solicitados para su inscripción y acreditación de botón.</p>
+                </div>
+
+                <form @submit.prevent="confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } }); modal = true;" class="space-y-6">
+                    
+                    <!-- BLOQUE 1: DATOS PERSONALES -->
+                    <div class="space-y-4">
+                        <h3 class="text-xs font-black text-usb-gold uppercase tracking-wider border-b border-white/15 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-user text-usb-gold"></i> Datos Personales
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Nombres</label>
+                                <input type="text" required placeholder="Tus nombres" class="w-full glass-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Apellidos</label>
+                                <input type="text" required placeholder="Tus apellidos" class="w-full glass-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Nro de Cédula</label>
+                                <input type="text" required placeholder="Ej. V-12345678" class="w-full glass-input">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Dirección de correo electrónico</label>
+                                <input type="email" required placeholder="correo@ejemplo.com" class="w-full glass-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Correo electrónico personal (no corporativo)</label>
+                                <input type="email" required placeholder="personal@ejemplo.com" class="w-full glass-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Número de teléfono</label>
+                                <input type="tel" required placeholder="+1 (555) 000-0000" class="w-full glass-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 2: UBICACIÓN Y ASISTENCIA -->
+                    <div class="space-y-4 pt-2">
+                        <h3 class="text-xs font-black text-usb-gold uppercase tracking-wider border-b border-white/15 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-earth-americas text-usb-gold"></i> Ubicación y Logística
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">País de residencia</label>
+                                <input type="text" required placeholder="Ej. Estados Unidos, España, etc." class="w-full glass-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">¿Asistirás al encuentro de Egresados?</label>
+                                <select class="w-full glass-input text-white">
+                                    <option class="bg-[#0A1226]" value="Presencial">Sí, Presencial</option>
+                                    <option class="bg-[#0A1226]" value="Virtual">Sí, Virtual (Zoom)</option>
+                                    <option class="bg-[#0A1226]" value="No">No podré asistir</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Indica el número de personas que te acompañarán al evento</label>
+                                <input type="number" min="0" value="0" required class="w-full glass-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 3: INFORMACIÓN ACADÉMICA USB -->
+                    <div class="space-y-4 pt-2">
+                        <h3 class="text-xs font-black text-usb-gold uppercase tracking-wider border-b border-white/15 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-usb-gold"></i> Datos Académicos USB
+                        </h3>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Carrera USB</label>
+                                <input type="text" required placeholder="Ej. Ing. Electrónica, Computación..." class="w-full glass-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Año de graduación</label>
+                                <input type="number" placeholder="Ej. 1996" min="1970" max="2026" required class="w-full glass-input">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">¿Cuántos años de graduado cumples en 2025/2026?</label>
+                                <select class="w-full glass-input text-white">
+                                    <option class="bg-[#0A1226]">5 Años</option>
+                                    <option class="bg-[#0A1226]">10 Años</option>
+                                    <option class="bg-[#0A1226]">15 Años</option>
+                                    <option class="bg-[#0A1226]">20 Años</option>
+                                    <option class="bg-[#0A1226]">25 Años</option>
+                                    <option class="bg-[#0A1226]">30 Años</option>
+                                    <option class="bg-[#0A1226]">35 Años</option>
+                                    <option class="bg-[#0A1226]">40 Años</option>
+                                    <option class="bg-[#0A1226]">45 Años</option>
+                                    <option class="bg-[#0A1226]">50 Años</option>
+                                    <option class="bg-[#0A1226]">Otro / No aplica quinquenio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">¿En caso de que no pudieras asistir al evento, autorizas a alguna persona a recibir el botón en tu nombre?</label>
+                            <input type="text" placeholder="Nombre completo, Cédula y Teléfono de la persona autorizada" class="w-full glass-input">
+                        </div>
+                    </div>
+
+                    <!-- BLOQUE 4: OBSERVACIONES -->
+                    <div class="space-y-4 pt-2">
+                        <h3 class="text-xs font-black text-usb-gold uppercase tracking-wider border-b border-white/15 pb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-comment-dots text-usb-gold"></i> Observaciones y Comentarios
+                        </h3>
+
+                        <div>
+                            <label class="block text-[10px] font-black text-slate-200 uppercase tracking-widest mb-1.5">Escribe aquí tus observaciones o sugerencias para el evento.</label>
+                            <textarea rows="3" placeholder="Comentarios adicionales, restricciones alimentarias o sugerencias..." class="w-full glass-input"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="glass-btn glass-btn-accent w-full py-4 text-xs uppercase tracking-widest shadow-lg">
+                            <i class="fa-solid fa-paper-plane mr-2"></i> Enviar Registro / Confirmación
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Modal Confirmación -->
+                <div x-show="modal" x-transition.opacity class="fixed inset-0 bg-[#050B14]/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+                    <div @click.away="modal = false" class="glass-panel rounded-3xl p-8 max-w-sm w-full text-center">
+                        <div class="glass-circle-btn text-usb-gold w-14 h-14 text-2xl mx-auto mb-4 border-usb-gold">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-xl font-black text-white mb-2">¡Registro Confirmado!</h3>
+                        <p class="text-slate-200 text-xs leading-relaxed mb-6">Tus datos han sido recibidos exitosamente para el encuentro <strong>VENEZUELA 2026</strong>.</p>
+                        <button @click="modal = false" class="glass-btn w-full py-2.5 text-xs uppercase tracking-wider">
+                            Cerrar Ventana
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INDICADOR FLOTANTE -->
+    <div class="fixed bottom-4 left-4 z-40 glass-panel px-4 py-2 hidden sm:flex items-center space-x-2 text-[10px]">
+        <span class="w-2 h-2 rounded-full bg-usb-gold animate-ping"></span>
+        <span class="font-extrabold text-slate-300">Vista:</span>
+        <span x-text="bgImages[activeBgIndex].title" class="text-usb-gold font-black"></span>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#050B14]/90 text-slate-300 py-10 border-t border-white/15 text-center text-[10px] relative z-10 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-6 space-y-3 flex flex-col items-center">
+            <img src="LOGO.png" alt="AEUSB Capítulo América del Norte" class="h-12 w-auto object-contain opacity-90 mb-1 hover:scale-105 transition-transform">
+            <p class="font-bold text-slate-200">Asociación de Egresados de la Universidad Simón Bolívar (AEUSB) © 2026</p>
+            <p class="text-usb-gold font-black text-xs tracking-widest uppercase">NEXOUSB.ORG | Red Global de Talentos USB</p>
+        </div>
+    </footer>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 700,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.scroll-section');
+            const observerOptions = { root: null, rootMargin: '-30% 0px -30% 0px', threshold: 0.1 };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bgIndex = parseInt(entry.target.getAttribute('data-bg-index'));
+                        if (!isNaN(bgIndex)) {
+                            window.dispatchEvent(new CustomEvent('change-bg-index', { detail: bgIndex }));
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
